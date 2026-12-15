@@ -13,14 +13,34 @@ fetch(`data/${folderName}/products.json`)
   //return:rien, affiche les produits 
  
   function produitCards(products) {
-    let section = 
+    document.getElementById("productsContainer")
   products.forEach(produit => {
    let template = `
-  <a>
-href="${products.images}
-  <h2>${products.title}  
-  <p>${products.price}
-</a>
+  <article class="product-card ">
+          <a href="product.html" class="product-link">
+            <div class="product-image">
+              <img src="${produit.thumbnail}">
+
+            </div>
+            <div class="product-info">
+              <p class="product-brand">${produit.brand}</p>
+              <h3>${produit.title}</h3>
+              <p class="product-description">${produit.description}</p>
+              <div class="product-meta flex align-center space-between">
+                <span class="product-rating"><i class="fa-solid fa-star" aria-hidden="true"></i> ${produit.rating}</span>
+                <span class="product-stock">${produit.stock}</span>
+              </div>
+              <p class="product-price">${produit.price}</p>
+            </div>
+          </a>
+          <!-- Boutton des favoris -->
+          <div class="favorite-button-wrapper hidden">
+            <button class="favorite-button" type="button" aria-label="Ajouter iPhone 5s aux favoris">
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              <i class="fa-solid fa-heart hidden" aria-hidden="true"></i>
+            </button>
+          </div>
+        </article>
 `
 })
 } 
