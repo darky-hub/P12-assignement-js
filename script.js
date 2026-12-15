@@ -14,6 +14,7 @@ let btn = document.querySelectorAll(".favorite-button")
     btn.forEach(button => {
       button.addEventListener('click',()=>{
         let carte = button.closest(".product-card")
+          carte.classList.toggle("is-favorite")
       })
     })
 
