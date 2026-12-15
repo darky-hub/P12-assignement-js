@@ -9,6 +9,14 @@ fetch(`data/${folderName}/products.json`)
   products = data.products;
   produitCards(data.products)
 
+let btn = document.querySelectorAll(".favorite-button")
+
+    btn.forEach(button => {
+      button.addEventListener('click',()=>{
+        let carte = button.closest(".product-card")
+      })
+    })
+
 
 
 })
@@ -55,9 +63,3 @@ fetch(`data/${folderName}/products.json`)
 
 })
 } 
-let btn = document.querySelectorAll(favorite-button)
-btn.addEventListener("click", () => {
-    btn.forEach(favorite-button => {
-     classlist.toggle(solid)
-    });
-}
