@@ -352,3 +352,8 @@ h3 {
 
   .search-fields { flex-direction: column; }
 }
+
+
+.bg-black{
+  background-color: #000000e4;
+}
