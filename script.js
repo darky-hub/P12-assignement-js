@@ -16,7 +16,7 @@ fetch(`data/${folderName}/products.json`)
     document.getElementById("productsContainer")
   products.forEach(produit => {
    let template = `
-  <article class="product-card ">
+  <article class="product-card">
           <a href="product.html" class="product-link">
             <div class="product-image">
               <img src="${produit.thumbnail}">
@@ -42,5 +42,7 @@ fetch(`data/${folderName}/products.json`)
           </div>
         </article>
 `
+ section.innerHTML += template
+
 })
 } 
