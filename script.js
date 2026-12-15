@@ -7,11 +7,20 @@ fetch(`data/${folderName}/products.json`)
 .then(data => {
   console.log(data);
   products = data.products;
+  produitCards(data.products)
+
+
+
 })
+
+
+
+
+
   //role : affiche les cards dynamique dans le HTML 
   //Parametre:Data, tableau de produits 
   //return:rien, affiche les produits 
- 
+ let section = document.getElementById("productsContainer")
   function produitCards(products) {
     document.getElementById("productsContainer")
   products.forEach(produit => {
