@@ -49,6 +49,7 @@ fetch(`data/${folderName}/products.json`)
               <i class="fa-solid fa-heart hidden" aria-hidden="true"></i>
             </button>
           </div>
+          
         </article>
 `
  section.innerHTML += template
