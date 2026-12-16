@@ -24,24 +24,24 @@ fetch(`data/smartphones/products.json`)
 })
 
 // ROle : Afficher le bon telephone dans le documnent
-let  section = document.querySelectorAll("tel")
+
 // parametre : elle a besoin du telephone
 function afficheLeProduit(tel){
 // je vais chercher dans le doccument l'endoit ou je veux afficher mon template
+let  section = document.querySelector(".product-layout")
+
   let template= ` <section class="product-gallery" aria-label="Images du produit">
         <div class="product-main-image">
-          <img src="data/smartphones/media/iphone-5s/1.webp" alt="iPhone 5s, vue principale">
+          <img src="${tel.thumbnail}" >
         </div>
         <div class="product-thumbnails" aria-label="Autres vues du produit">
-          <img src="data/smartphones/media/iphone-5s/1.webp" alt="iPhone 5s, vue 1">
-          <img src="data/smartphones/media/iphone-5s/2.webp" alt="iPhone 5s, vue 2">
-          <img src="data/smartphones/media/iphone-5s/3.webp" alt="iPhone 5s, vue 3">
+          <img src="" >
         </div>
       </section>
 
       <section class="product-summary">
-        <p class="product-brand">Apple</p>
-        <h1 id="product-title">iPhone 5s</h1>
+        <p class="product-brand">${tel.brand}</p>
+        <h1 id="product-title">${tel.title}</h1>
 
         <div class="product-rating" aria-label="Note : 2,83 sur 5">
           <span class="rating-stars" aria-hidden="true">
@@ -51,12 +51,12 @@ function afficheLeProduit(tel){
             <i class="fa-regular fa-star"></i>
             <i class="fa-regular fa-star"></i>
           </span>
-          <span>${"rating"}</span>
+          <span>${tel.rating}</span>
         </div>
 
-        <p class="product-price">199,99&nbsp;€</p>
-        <p class="product-availability"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock — 25 disponibles</p>
-        <p class="product-short-description">L’iPhone 5s est un smartphone classique, réputé pour son format compact et ses fonctionnalités avancées à sa sortie. Bien qu’il s’agisse d’un modèle ancien, il offre toujours une expérience utilisateur fiable.</p>
+        <p class="product-price">${tel.price}</p>
+        <p class="product-availability"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ${tel.stock}</p>
+        <p class="product-short-description">${tel.description}</p>
 
         <div class="product-purchase">
           <div class="product-quantity">
