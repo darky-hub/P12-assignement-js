@@ -1,7 +1,7 @@
 
  // Ecrivez ici le code à exécuter pour afficher les produits dans la page HTML
 const folderName = "smartphones";
-let products;
+let products=
 fetch(`data/${folderName}/products.json`)
 .then(res => res.json())
 .then(data => {
@@ -26,7 +26,7 @@ let btn = document.querySelectorAll(".favorite-button")
 
 
 
-  //role : affiche les cards dynamique dans le HTML 
+  //role : affiche les cards dynamiquement
   //Parametre:Data, tableau de produits 
   //return:rien, affiche les produits 
  let section = document.getElementById("productsContainer")
@@ -35,7 +35,7 @@ let btn = document.querySelectorAll(".favorite-button")
   products.forEach(produit => {
    let template = `
   <article class="product-card">
-          <a href="product.html" class="product-link">
+          <a href="product.html?id=${produit.id}" class="product-link">
             <div class="product-image">
               <img src="${produit.thumbnail}">
 
